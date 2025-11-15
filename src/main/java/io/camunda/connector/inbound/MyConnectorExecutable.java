@@ -12,10 +12,15 @@ import com.prowidesoftware.swift.model.field.Field;
 import com.prowidesoftware.swift.model.field.Field20;
 import com.prowidesoftware.swift.model.field.Field32A;
 import com.prowidesoftware.swift.model.mt.mt1xx.MT103;
-import com.prowidesoftware.swift.utils.Lib;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.charset.StandardCharsets;
 
 import java.io.IOException;
 import java.text.SimpleDateFormat;
+import java.util.HashMap;
+import java.util.Map;
 
 @InboundConnector(name = "MT103 File watch Connector", type = "io.camunda:filewatch-mt103:1")
 @ElementTemplate(
@@ -50,26 +55,35 @@ public class MyConnectorExecutable implements InboundConnectorExecutable<Inbound
 
   private void onEvent(WatchServiceSubscriptionEvent rawEvent) throws IOException {
 
-      var variables =CorrelationRequest.builder().variables(rawEvent);
-    MT103 mt = MT103.parse(Lib.readResource("mt103.txt", null));
+    var dataToPass = getMt103Details(rawEvent);
+    var allVar =(Map<String, String>)rawEvent.getVariables();
+    dataToPass.put("fileName",allVar.get("fileName"));
+    dataToPass.put("directory",allVar.get("directory"));
+    var correlationRequest =CorrelationRequest.builder().variables(dataToPass);
+    context.correlate(correlationRequest.build());
+  }
 
-    /*
-     * Print header information
-     */
+  private static HashMap<String, Object> getMt103Details(WatchServiceSubscriptionEvent rawEvent) throws IOException {
+    String path = rawEvent.getDirectory()+"/"+ rawEvent.getFileName();
+    String content = new String(Files.readAllBytes(Path.of(path)));
+
+    MT103 mt = MT103.parse(content);
+    /** Print header information*/
     System.out.println("Sender: " + mt.getSender());
     System.out.println("Receiver: " + mt.getReceiver());
 
-    /*
-     * Print details of a specific fields
-     */
+    /** Print details of a specific fields*/
     Field20 ref = mt.getField20();
     System.out.println(Field.getLabel(ref.getName(), mt.getMessageType(), null) + ": " + ref.getComponent(Field20.REFERENCE));
 
     Field32A f = mt.getField32A();
     SimpleDateFormat sdf = new SimpleDateFormat("yyyy/MM/dd");
     System.out.println("Value Date: " + sdf.format(f.getDateAsCalendar().getTime()));
-    System.out.println("Amount: " + f.getCurrency() + " " + f.getAmount());
-    context.correlate(variables.build());
+    var amt = f.getCurrency() + " " + f.getAmount();
+    System.out.println("Amount: " + amt);
+
+    var dataToPass = new HashMap<String, Object>(Map.of("sender",mt.getSender(),"receiver", mt.getReceiver(),"amount", amt,"referenceNumber",ref.getComponent(Field20.REFERENCE)));
+    return dataToPass;
   }
 
   @Override

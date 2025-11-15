@@ -11,7 +11,7 @@ public class WatchServiceSubscriptionEvent extends CorrelationRequest {
     private final String monitoredEvent;
 
     public WatchServiceSubscriptionEvent(String monitoredEvent, String directory, String fileName) {
-        super(Map.of("monitoredEvent",monitoredEvent,"directory",directory, "fileName",fileName),directory+"-"+monitoredEvent);
+        super(Map.of("monitoredEvent",monitoredEvent,"directory",directory, "fileName",fileName),"mt103_received");
         this.monitoredEvent = monitoredEvent;
         this.directory = directory;
         this.fileName = fileName;
