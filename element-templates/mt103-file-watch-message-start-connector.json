@@ -1,0 +1,123 @@
+{
+  "$schema": "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
+  "name": "mt103-file-watch-message-start-connector",
+  "id": "new-connector-template",
+  "version": 1,
+  "description": "\"Listen for file events and start a process via message start event when mt103_received",
+  "category": {
+    "id": "connectors",
+    "name": "Connectors"
+  },
+  "appliesTo": [
+    "bpmn:StartEvent"
+  ],
+  "elementType": {
+    "value": "bpmn:StartEvent",
+    "eventDefinition": "bpmn:MessageEventDefinition"
+  },
+  "groups": [
+    {
+      "id": "config",
+      "label": "Connector Configuration"
+    },
+    {
+      "id": "output",
+      "label": "Output"
+    }
+  ],
+  "properties": [
+    {
+      "type": "Hidden",
+      "value": "io.camunda:filewatch-mt103:1",
+      "binding": {
+        "type": "zeebe:property",
+        "name": "inbound.type"
+      }
+    },
+    {
+      "id": "messageNameUuid",
+      "value": "mt103_received",
+      "binding": {
+        "name": "name",
+        "type": "bpmn:Message#property"
+      },
+      "type": "Hidden"
+    },
+    {
+      "id": "eventToMonitor",
+      "label": "Event to monitor",
+      "group": "config",
+      "description": "Select type of file event to monitor",
+      "value": "",
+      "type": "Dropdown",
+      "choices": [
+        {
+          "name": "Create",
+          "value": "ENTRY_CREATE"
+        },
+        {
+          "name": "Modify",
+          "value": "ENTRY_MODIFY"
+        },
+        {
+          "name": "Delete",
+          "value": "ENTRY_DELETE"
+        }
+      ],
+      "binding": {
+        "type": "zeebe:property",
+        "name": "eventToMonitor"
+      }
+    },
+    {
+      "type": "String",
+      "label": "Directory to monitor",
+      "feel": "optional",
+      "group": "config",
+      "description": "Directory to monitor for file events",
+      "value": "",
+      "binding": {
+        "type": "zeebe:property",
+        "name": "directory"
+      }
+    },
+    {
+      "type": "String",
+      "label": "Polling interval in seconds",
+      "feel": "optional",
+      "group": "config",
+      "description": "Long polling interval",
+      "value": "",
+      "binding": {
+        "type": "zeebe:property",
+        "name": "pollingInterval"
+      }
+    },
+    {
+      "label": "Result Variable",
+      "type": "String",
+      "group": "output",
+      "optional": true,
+      "binding": {
+        "type": "zeebe:property",
+        "name": "resultVariable"
+      },
+      "description": "Name of variable to store the contents of the inbound event"
+    },
+    {
+      "label": "Result expression",
+      "type": "String",
+      "group": "output",
+      "feel": "required",
+      "optional": true,
+      "binding": {
+        "type": "zeebe:property",
+        "name": "resultExpression"
+      },
+      "description": "Expression to map elements of the inbound event to process variables"
+    }
+  ],
+  "icon": {
+    "contents": "data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJMYXllcl8xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHg9IjAiIHk9IjAiIHZpZXdCb3g9IjAgMCAxMDAgMzQuNSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+PHBhdGggZD0iTTE3LjIgMGMtMy40IDAtNi43IDEtOS41IDIuOXMtNSA0LjYtNi4zIDcuN2MtMS4zIDMuMi0xLjYgNi42LTEgMTBTMi42IDI3IDUgMjkuNGMyLjQgMi40IDUuNSA0LjEgOC44IDQuNyAzLjMuNyA2LjguMyA5LjktMSAzLjEtMS4zIDUuOC0zLjUgNy43LTYuNCAxLjktMi44IDIuOS02LjIgMi45LTkuNiAwLTQuNi0xLjgtOS01LTEyLjJDMjYuMSAxLjggMjEuNyAwIDE3LjIgMHptLTE2IDE3LjloNS4zYzAgMi40LjQgNC44IDEuMSA3LjFIMy4yYy0xLjItMi4yLTEuOS00LjctMi03LjF6bTE2LjYtOS42di03YzMgLjMgNS42IDMgNy4yIDdoLTcuMnptNy42IDEuMmMuNyAyLjMgMS4xIDQuNyAxLjIgNy4xaC04LjhWOS41aDcuNnptLTguOS04LjJ2N0g5LjNjMS42LTQgNC4zLTYuNyA3LjItN3ptMCA4LjJ2Ny4xSDcuN2MwLTIuNC40LTQuOCAxLjItNy4xaDcuNnptLTEwIDcuMUgxLjJjLjEtMi41LjgtNC45IDItNy4xaDQuNGMtLjcgMi4zLTEgNC43LTEuMSA3LjF6bTEuMiAxLjNoOC44VjI1SDguOWMtLjctMi4zLTEuMS00LjctMS4yLTcuMXptOC44IDguM3Y3Yy0zLS4zLTUuNi0zLTcuMi03aDcuMnptMS4zIDd2LTcuMUgyNWMtMS42IDQuMS00LjIgNi44LTcuMiA3LjF6bTAtOC4zdi03LjFoOC44YzAgMi40LS40IDQuOC0xLjIgNy4xaC03LjZ6bTEwLTdoNS4zYy0uMSAyLjUtLjggNC45LTIgNy4xaC00LjRjLjctMi40IDEuMS00LjcgMS4xLTcuMXptMC0xLjNjMC0yLjQtLjQtNC44LTEuMS03LjFoNC40YzEuMiAyLjIgMS45IDQuNiAyIDcuMWgtNS4zem0yLjYtOC4zaC00LjFjLS40LTEuMS0uOS0yLjEtMS41LTMuMS0uNy0xLjItMS41LTIuMi0yLjUtMy4xIDMuMyAxLjEgNi4xIDMuMyA4LjEgNi4yek0xMiAyLjFjLS45LjktMS44IDEuOS0yLjUgMy4xLS42IDEtMS4xIDItMS41IDMuMUgzLjljMi0yLjkgNC44LTUuMSA4LjEtNi4yek0zLjkgMjYuMkg4Yy40IDEuMS45IDIuMSAxLjUgMy4xLjcgMS4xIDEuNSAyLjIgMi41IDMuMS0zLjMtMS4xLTYuMS0zLjMtOC4xLTYuMnptMTguNCA2LjJjMS0uOSAxLjgtMS45IDIuNS0zLjEuNi0xIDEuMS0yLjEgMS41LTMuMWg0LjFjLTIgMi45LTQuOCA1LjEtOC4xIDYuMnptNTkuMi0yMC4xaC0yLjh2MTUuNGgyLjhWMTIuM3ptLTEuNC0yLjFjMSAwIDEuOS0uOCAxLjktMS45cy0uOC0xLjktMS45LTEuOWMtMSAwLTEuOS44LTEuOSAxLjlzLjkgMS45IDEuOSAxLjl6bTcuMSA2LjJoNC4xVjE0aC00LjF2LTIuMmMwLTEuNiAxLjEtMi41IDMtMi41aDEuMVY2LjVoLTEuMWMtMy42IDAtNS44IDItNS44IDUuMnYxNi4xaDIuOFYxNi40em0xMS43IDExLjRoMS4xVjI1aC0xLjFjLTEuOSAwLTMtLjktMy0yLjV2LTYuMWg0LjFWMTRoLTQuMVY2LjVoLTIuOHYxNi4xYzAgMy4xIDIuMiA1LjEgNS44IDUuMnptLTM1LjQgMGwyLjgtMTEuNSAyLjggMTEuNWgzLjJsNC4zLTE1LjRoLTIuOWwtMyAxMS44LTIuOS0xMS44aC0zLjFsLTIuOSAxMS44LTMtMTEuOEg1Nmw0LjMgMTUuNGgzLjJ6bS0xNS4yLTIuNmMtMi40IDAtNC40LTEuNS01LjEtM2wtMi42IDEuNGMxLjIgMi43IDQuMiA0LjUgNy42IDQuNSA0LjQgMCA3LjUtMi41IDcuNS02LjEgMC04LjMtMTEuNy00LjgtMTEuNy05LjYgMC0yLjEgMS44LTMuMSA0LjMtMy4xIDIgMCAzLjggMS4xIDQuOSAyLjVsMi4yLTEuOWMtMS41LTIuMS00LjItMy4zLTcuMS0zLjMtNC41IDAtNy4zIDIuOC03LjMgNS44IDAgOC4xIDExLjggNC4xIDExLjggOS43IDAgMS44LTEuOCAzLjEtNC41IDMuMXoiIGZpbGw9IiMzMzNkM2UiLz48L3N2Zz4="
+  }
+}
