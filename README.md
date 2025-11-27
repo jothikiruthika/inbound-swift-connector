@@ -1,4 +1,13 @@
-> A Connector template for new C8 inbound connector
+# Connector Template
+
+Camunda Inbound File watch Connector for MT103 Swift message
+
+This connector creates a new PI, when a new file is placed in a given folder. Simulation of reaction to new MT103 messages arriving via files at a specified location.
+This is a quick connector built on the inbound connector template and the file watch connector. 
+
+
+> 
+> > A Connector template for new C8 inbound connector
 >
 > To use this template update the following resources to match the name of your connector:
 >
@@ -15,13 +24,6 @@
 > About [creating Connectors](https://docs.camunda.io/docs/components/connectors/custom-built-connectors/connector-sdk/#creating-a-custom-connector)
 >
 > Check out the [Connectors SDK](https://github.com/camunda/connectors)
-
-# Connector Template
-
-Camunda Inbound Connector Template
-
-Emulates a simple inbound connector function that start process X times per minutes(to be specified in the element
-template)
 
 ## Build
 
